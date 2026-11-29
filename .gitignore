@@ -1,0 +1,9 @@
+*.obj
+*.lk1
+*.map
+*.sym
+*.err
+*.lst
+*.mk
+*.mk1
+WHISKER.EXE
