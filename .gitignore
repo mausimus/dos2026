@@ -7,3 +7,8 @@
 *.mk
 *.mk1
 WHISKER.EXE
+.vs
+*.user
+Debug/
+Release/
+LIB/
