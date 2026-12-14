@@ -8,10 +8,7 @@
 // natively on Windows (32-bit)
 
 #include "COMMON.H"
-#include "EGAVGA.H"
-#include "GAME.H"
 #include "TIMER.H"
-#include "UTILS.H"
 #include "KEYBOARD.H"
 
 #include <SDL3/SDL.h>
@@ -69,7 +66,7 @@ void timer_wait(u16 t)
 
 u32 get_ticks()
 {
-	return SDL_GetTicks() / EGA_FRAME_TIME;
+	return (u32)(SDL_GetTicks() / EGA_FRAME_TIME);
 }
 
 void timer_end()
@@ -78,7 +75,7 @@ void timer_end()
 // KEYBOARD
 
 volatile u8 key_state[128];
-static bool* keys;
+static const bool* keys;
 
 void keyboard_init()
 {

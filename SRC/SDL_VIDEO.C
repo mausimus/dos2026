@@ -11,9 +11,6 @@
 #include "EGAVGA.H"
 #include "GAME.H"
 #include "IO.H"
-#include "TIMER.H"
-#include "UTILS.H"
-#include "KEYBOARD.H"
 
 #include <SDL3/SDL.h>
 
@@ -36,7 +33,7 @@ static ega_page ega_mem[2];
 static u32 ega_start = (u32)(&ega_mem[0]);
 static u32 ega_end = (u32)(&ega_mem + 2);
 
-extern u8* pages[2] = { &ega_mem[0], &ega_mem[1] };
+extern u8* pages[2] = { (u8*)&ega_mem[0], (u8*)&ega_mem[1] };
 
 static const SDL_Color vga_colors[] = {
 	{ 0x18, 0x09, 0x09 },
@@ -72,7 +69,7 @@ static Uint64 last_frame = 0;
 
 void ega_gfx(bool ega)
 {
-	window = SDL_CreateWindow("By a Whisker!", WIDTH * WINDOW_SCALE, HEIGHT * WINDOW_SCALE * ASPECT_RATIO, 0);
+	window = SDL_CreateWindow("By a Whisker!", WIDTH * WINDOW_SCALE, (int)(HEIGHT * WINDOW_SCALE * ASPECT_RATIO), 0);
 	if (!window)
 		abort();
 
@@ -135,7 +132,7 @@ void ega_text()
 				if (*at & 64)
 					r = 170;
 				SDL_SetRenderDrawColor(renderer, r, g, b, 255);
-				SDL_FRect rect = { .x = x * 8, .y = y * 8, .w = 8, .h = 8 };
+				SDL_FRect rect = { .x = x * 8.0f, .y = y * 8.0f, .w = 8, .h = 8 };
 				SDL_RenderFillRect(renderer, &rect);
 			}
 			if (*ch != ' ')
@@ -154,7 +151,7 @@ void ega_text()
 				}
 				SDL_SetRenderDrawColor(renderer, r, g, b, 255);
 				str[0] = *ch;
-				SDL_RenderDebugText(renderer, x * 8, y * 8, str);
+				SDL_RenderDebugText(renderer, x * 8.0f, y * 8.0f, str);
 			}
 		}
 	}
