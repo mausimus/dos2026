@@ -38,13 +38,22 @@ static u32 ega_end = (u32)(&ega_mem + 2);
 
 extern u8* pages[2] = { &ega_mem[0], &ega_mem[1] };
 
-static const SDL_Color colors[] = {
+static const SDL_Color vga_colors[] = {
 	{ 0x18, 0x09, 0x09 },
 	{ 0x6d, 0x39, 0x3d },
 	{ 0x35, 0x3d, 0x3d },
 	{ 0x98, 0x94, 0x87 },
 	{ 0, 0, 0 },
 	{ 0xcd, 0xc3, 0xba }
+};
+
+static const SDL_Color ega_colors[] = {
+	{ 0x0, 0x0, 0x0 },
+	{ 0xaa, 0x55, 0x00 },
+	{ 0x55, 0x55, 0x55 },
+	{ 0xaa, 0xaa, 0xaa },
+	{ 0, 0, 0 },
+	{ 0xff, 0xff, 0xff }
 };
 
 static SDL_Window* window;
@@ -72,7 +81,7 @@ void ega_gfx(bool ega)
 		abort();
 
 	SDL_Palette* palette = SDL_CreatePalette(6);
-	if (!SDL_SetPaletteColors(palette, colors, 0, 6))
+	if (!SDL_SetPaletteColors(palette, ega ? ega_colors : vga_colors, 0, 6))
 		abort();
 	surface = SDL_CreateSurface(WIDTH, HEIGHT, SDL_PIXELFORMAT_INDEX8);
 	if (!SDL_SetSurfacePalette(surface, palette))
